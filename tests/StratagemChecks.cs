@@ -1,5 +1,8 @@
 using System.Collections;
 using System.Linq;
+using BepInEx;
+using BepInEx.Bootstrap;
+using BepInEx.Configuration;
 using EntityStates.Seeker;
 using ModTestRunner;
 using RoR2;
@@ -155,6 +158,75 @@ namespace HelldiversStratagemForSeeker.Tests
             {
                 throw h.Fail($"the tile filled to {reader.Recharged:0.00}, shown {Panel.TileFill:0.00} {h.Diagnosis()}");
             }
+        }
+
+        // SevenUI's FlatPanels setting, or null without SevenUI. Read through BepInEx, so the tests don't need SevenUI.
+        public static ConfigEntry<bool> SevenUIFlatPanels
+        {
+            get
+            {
+                if (!Chainloader.PluginInfos.TryGetValue(GameNames.SevenUIGuid, out PluginInfo info) || !info.Instance) return null;
+                info.Instance.Config.TryGetEntry(GameNames.SevenUIPanelsSection, GameNames.SevenUIFlatPanels,
+                    out ConfigEntry<bool> entry);
+                return entry;
+            }
+        }
+
+        // The game's first ally card showing, or null.
+        private static RectTransform FirstAllyCard()
+        {
+            RectTransform container = Controller ? Controller.AllyCards.Container : null;
+            if (!container) return null;
+            AllyCardController card = container.GetComponentsInChildren<AllyCardController>()
+                .Where(c => c.isActiveAndEnabled)
+                .OrderByDescending(c => c.transform.position.y)
+                .FirstOrDefault();
+            return card ? (RectTransform)card.transform : null;
+        }
+
+        // The top of the cards' container, in the ally cluster's space.
+        public static float AllyCardsTop()
+        {
+            RectTransform container = Controller.AllyCards.Container;
+            Vector3[] corners = new Vector3[4];
+            container.GetWorldCorners(corners);
+            return container.parent.InverseTransformPoint(corners[1]).y;
+        }
+
+        public static IEnumerator ExpectAllyCard(this Harness h)
+        {
+            yield return h.Until(() => FirstAllyCard(), () => $"the drone's ally card {h.Diagnosis()}");
+        }
+
+        // The first ally card starts below the panel, and the mod moved the cards to get it there (nothing else had).
+        public static IEnumerator ExpectAllyCardMovedBelowPanel(this Harness h)
+        {
+            yield return h.ExpectShown();
+            RectTransform container = Controller.AllyCards.Container;
+            Vector3[] corners = new Vector3[4];
+            float PanelBottom()
+            {
+                ((RectTransform)Panel.transform).GetWorldCorners(corners);
+                return container.parent.InverseTransformPoint(corners[0]).y;
+            }
+            float CardTop()
+            {
+                RectTransform card = FirstAllyCard();
+                if (!card) return float.MaxValue;
+                card.GetWorldCorners(corners);
+                return container.parent.InverseTransformPoint(corners[1]).y;
+            }
+            yield return h.Until(() => Controller.AllyCards.Pushed > 0f && CardTop() <= PanelBottom() + LayoutTolerance,
+                () => $"the ally card's top ({CardTop():0.0}) moved below the panel's bottom ({PanelBottom():0.0}), pushed " +
+                      $"{Controller.AllyCards.Pushed:0.0} {h.Diagnosis()}");
+        }
+
+        // The cards' container is back where it was before the panel showed.
+        public static IEnumerator ExpectAllyCardsTopAt(this Harness h, float top)
+        {
+            yield return h.Until(() => Mathf.Abs(AllyCardsTop() - top) <= LayoutTolerance,
+                () => $"the ally cards' top back at {top:0.0}, at {AllyCardsTop():0.0}, pushed {Controller.AllyCards.Pushed:0.0} " +
+                      $"{h.Diagnosis()}");
         }
 
         // The top of the ally cards' container sits below the panel's bottom, in the ally cluster's space.

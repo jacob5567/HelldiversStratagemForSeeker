@@ -9,6 +9,13 @@ namespace HelldiversStratagemForSeeker.Tests
 
         public const string Seeker = "SeekerBody";
         public const string Commando = "CommandoBody";
+        // A Gunner Drone's AI master, as a bought drone has.
+        public const string GunnerDroneMaster = "Drone1Master";
+
+        // SevenUI's plugin and its FlatPanels setting, which (with TightMargins) moves the ally cards clear on its own.
+        public const string SevenUIGuid = "sevenstack.SevenUI";
+        public const string SevenUIPanelsSection = "Panels";
+        public const string SevenUIFlatPanels = "FlatPanels";
     }
 
     // What the panel is expected to show.

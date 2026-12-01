@@ -1,4 +1,3 @@
-using System.IO;
 using System.Runtime.CompilerServices;
 using BepInEx.Bootstrap;
 using RiskOfOptions;
@@ -21,7 +20,7 @@ namespace HelldiversStratagemForSeeker
         {
             ModSettingsManager.SetModDescription(
                 "Shows Seeker's Meditate input as a Helldivers 2 style stratagem panel in the top left of the HUD.");
-            Sprite icon = LoadIcon();
+            Sprite icon = EmbeddedSprites.Load(IconResource, false);
             if (icon)
             {
                 ModSettingsManager.SetModIcon(icon);
@@ -42,22 +41,6 @@ namespace HelldiversStratagemForSeeker
             ModSettingsManager.AddOption(new CheckBoxOption(settings.DebugLogging));
             ModSettingsManager.AddOption(new CheckBoxOption(settings.DebugAlwaysShow));
             ModSettingsManager.AddOption(new KeyBindOption(settings.DumpKey));
-        }
-
-        // The Thunderstore icon, embedded in the DLL by the csproj.
-        private static Sprite LoadIcon()
-        {
-            using (Stream stream = typeof(RiskOfOptionsCompat).Assembly.GetManifestResourceStream(IconResource))
-            {
-                if (stream == null) return null;
-                using (MemoryStream bytes = new MemoryStream())
-                {
-                    stream.CopyTo(bytes);
-                    Texture2D texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
-                    if (!texture.LoadImage(bytes.ToArray())) return null;
-                    return Sprite.Create(texture, new Rect(0f, 0f, texture.width, texture.height), new Vector2(0.5f, 0.5f));
-                }
-            }
         }
     }
 }

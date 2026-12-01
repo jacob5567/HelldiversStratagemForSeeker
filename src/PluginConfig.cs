@@ -38,7 +38,7 @@ namespace HelldiversStratagemForSeeker
                 new ConfigDescription("The panel's size, as a multiple of its normal size.",
                     new AcceptableValueRange<float>(MinScale, MaxScale)));
             ShowTimerBar = config.Bind("Panel", "ShowTimerBar", true,
-                "While meditating, show a bar under the arrows that drains over Meditate's time limit.");
+                "While meditating, show a bar along the bottom of the row that drains over Meditate's time limit.");
 
             HideVanillaOverlay = config.Bind("Vanilla", "HideVanillaOverlay", true,
                 "While meditating, hide the game's own arrows and timer around the crosshair.");

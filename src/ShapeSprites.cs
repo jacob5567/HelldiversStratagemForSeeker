@@ -12,17 +12,22 @@ namespace HelldiversStratagemForSeeker
         private const int Supersample = 4;
         private const float PixelsPerUnit = 100f;
 
-        // The arrow: a triangular head over a square-ended stem, in grid units from the top left.
+        // The arrow: a triangular head over a short, square-ended stem, in grid units from the top left. Proportioned
+        // like Helldivers 2's: the head two thirds of the height and nearly as wide as the arrow is tall, the stem a
+        // third of the height and over half the head's width.
         private static readonly Vector2 HeadTip = new Vector2(12f, 2.5f);
-        private static readonly Vector2 HeadLeft = new Vector2(3f, 12f);
-        private static readonly Vector2 HeadRight = new Vector2(21f, 12f);
-        private static readonly Rect Stem = new Rect(8.5f, 12f, 7f, 9.5f);
+        private static readonly Vector2 HeadLeft = new Vector2(3.8f, 14.8f);
+        private static readonly Vector2 HeadRight = new Vector2(20.2f, 14.8f);
+        private static readonly Rect Stem = new Rect(7.4f, 14.8f, 9.2f, 6.7f);
 
-        // The target mark: a ring with a dot in the middle.
+        // The header mark: a dot in a ring broken into three equal arcs, the gaps a third of the way round from each
+        // other, at the top and the lower right and left (clockwise from the top, in degrees), as Helldivers 2's.
         private static readonly Vector2 Centre = new Vector2(12f, 12f);
-        private const float RingRadius = 8f;
-        private const float RingHalfWidth = 1.2f;
-        private const float DotRadius = 2.5f;
+        private const float RingRadius = 9f;
+        private const float RingHalfWidth = 1.5f;
+        private const float DotRadius = 4f;
+        private static readonly float[] RingGaps = { 0f, 120f, 240f };
+        private const float RingGapHalfAngle = 15f;
 
         private static Sprite arrow;
         private static Sprite target;
@@ -97,7 +102,15 @@ namespace HelldiversStratagemForSeeker
         private static bool InTarget(Vector2 point)
         {
             float distance = Vector2.Distance(point, Centre);
-            return distance <= DotRadius || Mathf.Abs(distance - RingRadius) <= RingHalfWidth;
+            if (distance <= DotRadius) return true;
+            if (Mathf.Abs(distance - RingRadius) > RingHalfWidth) return false;
+            // Grid y runs down, so this is clockwise from the top.
+            float angle = Mathf.Atan2(point.x - Centre.x, Centre.y - point.y) * Mathf.Rad2Deg;
+            foreach (float gap in RingGaps)
+            {
+                if (Mathf.Abs(Mathf.DeltaAngle(angle, gap)) < RingGapHalfAngle) return false;
+            }
+            return true;
         }
 
         private static bool InTriangle(Vector2 point, Vector2 a, Vector2 b, Vector2 c)

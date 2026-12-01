@@ -45,6 +45,8 @@ namespace HelldiversStratagemForSeeker
         public bool Ready { get; private set; }
         // Seconds until Meditate is ready, as the game's skill icon counts them.
         public float CooldownSeconds { get; private set; }
+        // How far the recharge has come, 0 to 1 (1 when ready).
+        public float Recharged { get; private set; }
         // Tranquility stacks: the chakra gates opened, 0 to 7.
         public int Gates { get; private set; }
         public Sprite Icon { get; private set; }
@@ -81,6 +83,9 @@ namespace HelldiversStratagemForSeeker
             float rechargeRate = special.rechargeRate;
             Ready = special.stock > 0;
             CooldownSeconds = Ready || rechargeRate <= 0f ? 0f : special.cooldownRemaining / rechargeRate;
+            // finalRechargeInterval is the cached interval cooldownRemaining counts down from (a field, publicized).
+            float interval = special.finalRechargeInterval;
+            Recharged = Ready || interval <= 0f ? 1f : Mathf.Clamp01(special.rechargeStopwatch / interval);
 
             if (Meditating)
             {
@@ -113,6 +118,7 @@ namespace HelldiversStratagemForSeeker
             TimeLeft = 0f;
             Ready = false;
             CooldownSeconds = 0f;
+            Recharged = 0f;
             Gates = 0;
             Icon = null;
             NameToken = null;
@@ -122,7 +128,7 @@ namespace HelldiversStratagemForSeeker
         {
             if (!HasMeditate) return "no Meditate on the target body";
             return $"meditating={Meditating} step={Step} sequence=[{string.Join(",", Directions)}] timeLeft={TimeLeft:0.00} " +
-                $"takingInput={TakingInput} succeeded={Succeeded} ready={Ready} cooldown={CooldownSeconds:0.0}s gates={Gates}";
+                $"takingInput={TakingInput} succeeded={Succeeded} ready={Ready} cooldown={CooldownSeconds:0.0}s recharged={Recharged:0.00} gates={Gates}";
         }
     }
 }

@@ -4,9 +4,9 @@ A client-side Risk of Rain 2 mod for the Seekers of the Storm DLC. It shows Seek
 
 While you play Seeker with Meditate as your Special:
 
-- **Stratagem panel:** a "STRATAGEMS" tab with one Meditate row, under the money counter. The row shows Meditate's icon and name, and a badge on the icon with your Tranquility count (the chakra gates opened, 1 to 7).
-- **Ready and cooldown:** outside meditation the row reads "Ready", or counts down the cooldown ("Cooldown 0:12") with the icon and name dimmed.
-- **Arrow input:** while you meditate, the row shows the five arrows to press. Each one you enter turns yellow. A wrong key flashes the next arrow red; as in the base game, it doesn't reset the sequence but takes a second off the timer. A bar under the arrows drains over Meditate's 5-second limit.
+- **Stratagem panel:** a "STRATAGEMS" tab with one Meditate row, under the money counter. The row shows a lotus stratagem icon and Meditate's name, and a badge on the icon with your Tranquility count (the chakra gates opened, 1 to 7).
+- **Ready and cooldown:** outside meditation the row reads "Ready", or counts down the cooldown ("Cooldown T-00:12"). While Meditate recharges the icon is greyed out and its colour fills back in from the top, and the name is dimmed.
+- **Arrow input:** while you meditate, the row shows the five arrows to press. Each one you enter turns yellow. A wrong key flashes the next arrow red; as in the base game, it doesn't reset the sequence but takes a second off the timer. A bar along the bottom of the row drains over Meditate's 5-second limit.
 - **Success:** all five arrows turn yellow and the row flashes, then the cooldown starts.
 - **The game's own arrows hidden:** while meditating, the arrows and timer the game draws around the crosshair are made invisible, since the panel replaces them. A setting brings them back.
 
@@ -25,7 +25,7 @@ Edit `BepInEx/config/sevenstack.HelldiversStratagemForSeeker.cfg`, or use the in
 | `OffsetX` | 0 | Moves the panel right of its place under the money counter, in HUD pixels (negative moves it left). |
 | `OffsetY` | 0 | Moves the panel down from its place under the money counter, in HUD pixels (negative moves it up). |
 | `Scale` | 1 | The panel's size, from 0.5 to 2 times its normal size. |
-| `ShowTimerBar` | true | While meditating, show a bar under the arrows that drains over Meditate's time limit. |
+| `ShowTimerBar` | true | While meditating, show a bar along the bottom of the row that drains over Meditate's time limit. |
 | `HideVanillaOverlay` | true | While meditating, hide the game's own arrows and timer around the crosshair. |
 | `DebugLogging` / `DumpKey` | false / F8 | Log extra detail, and with it on, press the key to log what the mod knows about Meditate. |
 | `DebugAlwaysShow` | false | Show the panel on any survivor, with a sample sequence, for checking its layout. |
@@ -34,7 +34,7 @@ Edit `BepInEx/config/sevenstack.HelldiversStratagemForSeeker.cfg`, or use the in
 
 - With Palm Blast as your Special, or while Essence of Heresy replaces it, the panel stays hidden.
 - While spectating, a teammate's arrows reach your game over the network, so they can show a moment late. A wrong key isn't sent to other players, so the red flash only shows for your own Seeker.
-- With [RiskUI](https://thunderstore.io/package/Bubbet/RiskUI/) installed and enabled, the panel uses RiskUI's font.
+- The panel's text is in Chakra Petch, an open-license font close to Helldivers 2's. Languages the game draws in Noto Sans, such as Russian, Chinese, Japanese and Korean, keep the game's font (or, with [RiskUI](https://thunderstore.io/package/Bubbet/RiskUI/) installed and enabled, RiskUI's).
 
 ## Building
 
@@ -47,8 +47,12 @@ dotnet build -c Release   # also copies the DLL into the r2modman Default profil
 
 Paths default to the Steam and r2modman locations on Linux. Override `RoR2Dir` and `ProfileDir` in a `Directory.Build.props.user` file (see `Directory.Build.props`).
 
-`tools/make_icon.py` draws `thunderstore/icon.png`.
+`tools/make_icon.py` draws `thunderstore/icon.png`, and `tools/make_stratagem_icons.py` draws the panel's stratagem icon, `textures/MeditateStratagem.png`.
 
 In-game tests are in `tests/`, run with [ModTestRunner](https://github.com/jacob5567/ModTestRunner): `./build-tests.sh ../HelldiversStratagemForSeeker`, then `./run-tests.sh --mod HelldiversStratagemForSeeker`.
 
 The version lives in `thunderstore/manifest.json`. To release, bump it, run `./build.sh`, and publish a GitHub release tagged `v<version>` with the zip attached. The publish workflow then uploads that zip to Thunderstore.
+
+## License
+
+[GPL-3.0](https://github.com/jacob5567/HelldiversStratagemForSeeker/blob/main/LICENSE). The Chakra Petch font is by The Chakra Petch Project Authors, under the SIL Open Font License 1.1 ([fonts/OFL.txt](https://github.com/jacob5567/HelldiversStratagemForSeeker/blob/main/fonts/OFL.txt)).

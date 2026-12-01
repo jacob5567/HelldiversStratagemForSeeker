@@ -26,8 +26,10 @@
 
   <ItemGroup>
     <Reference Include="RoR2" HintPath="$(RoR2ManagedDir)/RoR2.dll" Publicize="true" Private="false" />
-    <Reference Include="$(RoR2ManagedDir)/UnityEngine*.dll" Private="false" />
-    <Reference Include="$(RoR2ManagedDir)/Unity.TextMeshPro.dll" Private="false" />
+    <!-- TextMeshPro and FontEngine are publicized for the internals used to bake the font atlas (FontBaker). -->
+    <Reference Include="$(RoR2ManagedDir)/UnityEngine*.dll" Exclude="$(RoR2ManagedDir)/UnityEngine.TextCoreFontEngineModule.dll" Private="false" />
+    <Reference Include="UnityEngine.TextCoreFontEngineModule" HintPath="$(RoR2ManagedDir)/UnityEngine.TextCoreFontEngineModule.dll" Publicize="true" Private="false" />
+    <Reference Include="Unity.TextMeshPro" HintPath="$(RoR2ManagedDir)/Unity.TextMeshPro.dll" Publicize="true" Private="false" />
     <Reference Include="$(RoR2ManagedDir)/com.unity.multiplayer-hlapi.Runtime.dll" Private="false" />
     <Reference Include="RiskOfOptions" HintPath="$(RiskOfOptionsDll)" Private="false" />
   </ItemGroup>
@@ -35,6 +37,11 @@
   <ItemGroup>
     <!-- The mod icon in the Risk Of Options menu. Embedded so it works however the mod was installed. -->
     <EmbeddedResource Include="thunderstore/icon.png" LogicalName="HelldiversStratagemForSeeker.icon.png" />
+    <!-- The Meditate stratagem tile in the panel, drawn by tools/make_stratagem_icons.py. -->
+    <EmbeddedResource Include="textures/MeditateStratagem.png" LogicalName="HelldiversStratagemForSeeker.textures.MeditateStratagem.png" />
+    <!-- Chakra Petch (SIL Open Font License, fonts/OFL.txt), baked into font assets at runtime by FontBaker. -->
+    <EmbeddedResource Include="fonts/ChakraPetch-SemiBold.ttf" LogicalName="HelldiversStratagemForSeeker.fonts.ChakraPetch-SemiBold.ttf" />
+    <EmbeddedResource Include="fonts/ChakraPetch-Medium.ttf" LogicalName="HelldiversStratagemForSeeker.fonts.ChakraPetch-Medium.ttf" />
   </ItemGroup>
 
   <!-- Exposes the version to code as PluginVersionInfo.Version, for the BepInPlugin attribute. -->

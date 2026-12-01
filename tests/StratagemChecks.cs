@@ -23,6 +23,10 @@ namespace HelldiversStratagemForSeeker.Tests
         // Meditate spawns its lotus 0.4 s in, and a success before then throws in the game's own Update (it reads the
         // lotus). No player enters five keys that fast, so the scenarios wait as long first.
         private const float LotusSeconds = 0.5f;
+        // Meditate's cooldown is under 20 s, so half of it comes well within this.
+        private const float HalfRechargeTimeout = 30f;
+        private const float HalfRecharged = 0.5f;
+        private const float FillTolerance = 0.05f;
 
         private static readonly float[] ExpectedAngles = { 0f, 180f, 270f, 90f };
 
@@ -118,6 +122,9 @@ namespace HelldiversStratagemForSeeker.Tests
             yield return h.Until(() => Controller.Visible && Panel && Panel.Alpha >= ShownAlpha,
                 () => $"the panel shown {h.Diagnosis()}");
             if (Panel.Header != Texts.Header) throw h.Fail($"header \"{Panel.Header}\" {h.Diagnosis()}");
+            // The runs are in English, which the game draws in its own font, so every text should be in Chakra Petch.
+            if (!Panel.InStratagemFont) throw h.Fail($"the panel's text in Chakra Petch {h.Diagnosis()}");
+            if (!Panel.ShowsMeditateTile) throw h.Fail($"the Meditate stratagem tile {h.Diagnosis()}");
         }
 
         public static IEnumerator ExpectHidden(this Harness h)
@@ -131,6 +138,21 @@ namespace HelldiversStratagemForSeeker.Tests
             yield return h.ExpectShown();
             yield return h.Until(() => Panel.Status == status, () => $"status \"{status}\", shown \"{Panel.Status}\" {h.Diagnosis()}");
             if (Panel.Name != Texts.MeditateName) throw h.Fail($"name \"{Panel.Name}\" {h.Diagnosis()}");
+        }
+
+        // Waits until Meditate is half recharged, then checks the tile is grey with its colour filled in from the top
+        // as far as the recharge has come.
+        public static IEnumerator ExpectHalfRefilled(this Harness h)
+        {
+            MeditationReader reader = Controller.Reader;
+            yield return h.Until(() => reader.Recharged >= HalfRecharged || reader.Ready,
+                () => $"Meditate half recharged, at {reader.Recharged:0.00} {h.Diagnosis()}", HalfRechargeTimeout);
+            if (reader.Ready) throw h.Fail($"Meditate ready before the refill could be checked {h.Diagnosis()}");
+            if (!Panel.TileGreyShown) throw h.Fail($"the grey tile under the refill {h.Diagnosis()}");
+            if (Mathf.Abs(Panel.TileFill - reader.Recharged) > FillTolerance)
+            {
+                throw h.Fail($"the tile filled to {reader.Recharged:0.00}, shown {Panel.TileFill:0.00} {h.Diagnosis()}");
+            }
         }
 
         public static IEnumerator ExpectCooldown(this Harness h)

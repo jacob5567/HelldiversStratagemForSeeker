@@ -127,19 +127,19 @@ namespace HelldiversStratagemForSeeker
             }
             else if (reader.Ready)
             {
-                panel.ShowStatus("Ready", false);
+                panel.ShowStatus("Ready", false, 1f);
             }
             else
             {
-                panel.ShowStatus("Cooldown " + FormatSeconds(reader.CooldownSeconds), true);
+                panel.ShowStatus("Cooldown " + FormatSeconds(reader.CooldownSeconds), true, reader.Recharged);
             }
         }
 
-        // Rounded up, as a countdown: 0:12, then 0:11.
+        // Rounded up, as a countdown, in Helldivers 2's form: T-00:12, then T-00:11.
         private static string FormatSeconds(float seconds)
         {
             int whole = Mathf.CeilToInt(seconds);
-            return $"{whole / 60}:{whole % 60:00}";
+            return $"T-{whole / 60:00}:{whole % 60:00}";
         }
 
         private void CreatePanel()

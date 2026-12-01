@@ -15,6 +15,7 @@ namespace HelldiversStratagemForSeeker.Tests
             yield return Make("correct_keys_turn_yellow", CorrectKeysTurnYellow);
             yield return Make("missed_key_flashes_red", MissedKeyFlashesRed);
             yield return Make("success_then_cooldown", SuccessThenCooldown);
+            yield return Make("cooldown_refills_tile", CooldownRefillsTile);
             yield return Make("timeout_then_cooldown", TimeoutThenCooldown);
             yield return Make("vanilla_overlay_kept_when_setting_off", VanillaOverlayKept);
         }
@@ -71,6 +72,17 @@ namespace HelldiversStratagemForSeeker.Tests
             yield return h.WaitForMeditateEnd();
             yield return h.ExpectCooldown();
             yield return h.Screenshot("cooldown");
+        }
+
+        private static IEnumerator CooldownRefillsTile(Harness h)
+        {
+            h.LogMore();
+            yield return h.BeSeekerWithMeditateReady();
+            yield return h.StartMeditate();
+            yield return h.WaitForMeditateEnd();
+            yield return h.ExpectCooldown();
+            yield return h.ExpectHalfRefilled();
+            yield return h.Screenshot("cooldown_half");
         }
 
         private static IEnumerator TimeoutThenCooldown(Harness h)

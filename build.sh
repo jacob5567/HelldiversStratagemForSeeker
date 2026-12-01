@@ -13,6 +13,8 @@ rm -rf "$stage"
 mkdir -p "$stage/plugins/$name"
 cp thunderstore/manifest.json thunderstore/icon.png README.md CHANGELOG.md "$stage/"
 cp "bin/Release/netstandard2.1/$name.dll" "$stage/plugins/$name/"
+# The Chakra Petch font is embedded in the DLL; the OFL requires its license to ship with it.
+cp fonts/OFL.txt "$stage/plugins/$name/OFL-ChakraPetch.txt"
 
 zip_path="dist/$name-$version.zip"
 rm -f "$zip_path"

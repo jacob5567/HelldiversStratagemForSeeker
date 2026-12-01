@@ -2,6 +2,8 @@
 
 A client-side Risk of Rain 2 mod for the Seekers of the Storm DLC. It shows Seeker's **Meditate** input as a stratagem panel in the top left of the HUD, in the style of Helldivers 2.
 
+![The stratagem panel while meditating, two arrows entered](https://raw.githubusercontent.com/jacob5567/HelldiversStratagemForSeeker/main/docs/screenshots/meditating.jpg)
+
 While you play Seeker with Meditate as your Special:
 
 - **Stratagem panel:** a "STRATAGEMS" tab with one Meditate row, under the money counter. The row shows a lotus stratagem icon and Meditate's name, and a badge on the icon with your Tranquility count (the chakra gates opened, 1 to 7).
@@ -10,6 +12,11 @@ While you play Seeker with Meditate as your Special:
 - **Success:** all five arrows turn yellow and the row flashes, then the cooldown starts.
 - **Ally cards moved clear:** the game's ally cards start just under the money counter, where the panel goes, so while the panel shows they start below it instead. With [SevenUI](https://thunderstore.io/package/sevenstack/SevenUI/)'s flat panels and tight margins, which already move them lower, they're left where SevenUI puts them.
 - **The game's own arrows hidden:** while meditating, the arrows and timer the game draws around the crosshair are made invisible, since the panel replaces them. A setting brings them back.
+
+![A wrong key flashing the next arrow and the timer bar red](https://raw.githubusercontent.com/jacob5567/HelldiversStratagemForSeeker/main/docs/screenshots/wrong-key.jpg)
+![The icon greyed and half refilled while Meditate recharges](https://raw.githubusercontent.com/jacob5567/HelldiversStratagemForSeeker/main/docs/screenshots/cooldown.jpg)
+
+![A Gunner Drone's card moved below the panel, with the game's own HUD layout](https://raw.githubusercontent.com/jacob5567/HelldiversStratagemForSeeker/main/docs/screenshots/ally-cards.jpg)
 
 While you spectate a Seeker teammate, the panel shows their Meditate, as the game's own overlay does.
 

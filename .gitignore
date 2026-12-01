@@ -5,3 +5,5 @@ dist/
 .vs/
 .idea/
 .claude/worktrees/
+# Helldivers 2 screenshots for tools/compare_screenshots.py: other people's footage, kept local.
+tests/reference/

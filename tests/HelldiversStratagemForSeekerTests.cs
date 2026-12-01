@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using BepInEx.Configuration;
 using ModTestRunner;
 using UnityEngine;
@@ -36,6 +37,9 @@ namespace HelldiversStratagemForSeeker.Tests
         {
             yield return new Suite("panel", PanelScenarios.All());
             yield return new Suite("meditate", MeditateScenarios.All());
+            // Every look of the panel, to compare with Helldivers 2 (tools/compare_screenshots.py). They check too,
+            // so they also run in a plain mod_test.
+            yield return new Suite("screenshots", PanelScenarios.Screenshots().Concat(MeditateScenarios.Screenshots()));
         }
 
         // Sets the settings the scenarios assume, once, before the run's first scenario. Returns null always: a setting

@@ -50,7 +50,7 @@ Paths default to the Steam and r2modman locations on Linux. Override `RoR2Dir` a
 
 `tools/make_icon.py` draws `thunderstore/icon.png`, and `tools/make_stratagem_icons.py` draws the panel's stratagem icon, `textures/MeditateStratagem.png`.
 
-In-game tests are in `tests/`, run with [ModTestRunner](https://github.com/jacob5567/ModTestRunner): `./build-tests.sh ../HelldiversStratagemForSeeker`, then `./run-tests.sh --mod HelldiversStratagemForSeeker`.
+In-game tests are in `tests/`, run with [ModTestRunner](https://github.com/jacob5567/ModTestRunner): `./build-tests.sh ../HelldiversStratagemForSeeker`, then `./run-tests.sh --mod HelldiversStratagemForSeeker`. The `screenshots` suite photographs each look of the panel, and `tools/compare_screenshots.py` lays them beside Helldivers 2 screenshots kept in `tests/reference/` (not in the repo).
 
 The version lives in `thunderstore/manifest.json`. To release, bump it, run `./build.sh`, and publish a GitHub release tagged `v<version>` with the zip attached. The publish workflow then uploads that zip to Thunderstore.
 

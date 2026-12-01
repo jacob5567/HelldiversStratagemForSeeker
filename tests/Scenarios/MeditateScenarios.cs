@@ -11,13 +11,22 @@ namespace HelldiversStratagemForSeeker.Tests
     {
         public static IEnumerable<Scenario> All()
         {
+            foreach (Scenario scenario in Screenshots())
+            {
+                yield return scenario;
+            }
+            yield return Make("timeout_then_cooldown", TimeoutThenCooldown);
+            yield return Make("vanilla_overlay_kept_when_setting_off", VanillaOverlayKept);
+        }
+
+        // The scenarios that screenshot each look of the row while meditating and after: also in the screenshots suite.
+        public static IEnumerable<Scenario> Screenshots()
+        {
             yield return Make("meditate_shows_sequence", MeditateShowsSequence);
             yield return Make("correct_keys_turn_yellow", CorrectKeysTurnYellow);
             yield return Make("missed_key_flashes_red", MissedKeyFlashesRed);
             yield return Make("success_then_cooldown", SuccessThenCooldown);
             yield return Make("cooldown_refills_tile", CooldownRefillsTile);
-            yield return Make("timeout_then_cooldown", TimeoutThenCooldown);
-            yield return Make("vanilla_overlay_kept_when_setting_off", VanillaOverlayKept);
         }
 
         private static Scenario Make(string name, Func<Harness, IEnumerator> run)

@@ -17,6 +17,12 @@ namespace HelldiversStratagemForSeeker.Tests
             yield return Make("ally_cards_clear_panel", AllyCardsClearPanel);
         }
 
+        // The scenarios that screenshot the panel: also in the screenshots suite.
+        public static IEnumerable<Scenario> Screenshots()
+        {
+            yield return Make("ready_as_seeker", ReadyAsSeeker);
+        }
+
         private static Scenario Make(string name, Func<Harness, IEnumerator> run)
         {
             return new Scenario(1, name, Stages.TitanicPlains, run);

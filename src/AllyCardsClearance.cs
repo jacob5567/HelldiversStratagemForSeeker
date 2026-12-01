@@ -19,8 +19,10 @@ namespace HelldiversStratagemForSeeker
         private readonly HUD hud;
         private readonly Vector3[] corners = new Vector3[4];
         private RectTransform container;
-        // How far the container's top is lowered from where the game (or another mod) put it.
+        // How far the container's top is lowered from where the game (or another mod) put it, and the top offset this
+        // left it at.
         private float pushed;
+        private float pushedTop;
 
         public AllyCardsClearance(HUD hud)
         {
@@ -40,6 +42,12 @@ namespace HelldiversStratagemForSeeker
                 pushed = 0f;
                 if (!container) return;
             }
+            // Something else set the container's top since (SevenUI putting its layout back, say): that is now where it
+            // goes, unpushed.
+            if (pushed != 0f && Mathf.Abs(container.offsetMax.y - pushedTop) > Tolerance)
+            {
+                pushed = 0f;
+            }
 
             float wanted = 0f;
             if (panel)
@@ -56,6 +64,7 @@ namespace HelldiversStratagemForSeeker
 
             Vector2 max = container.offsetMax;
             container.offsetMax = new Vector2(max.x, max.y + pushed - wanted);
+            pushedTop = container.offsetMax.y;
             if (HelldiversStratagemForSeekerPlugin.Settings.DebugLogging.Value)
             {
                 HelldiversStratagemForSeekerPlugin.Log.LogInfo($"Ally cards' top lowered by {wanted:0.0} (was {pushed:0.0})");

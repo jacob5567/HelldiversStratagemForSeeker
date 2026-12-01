@@ -1,0 +1,10 @@
+{
+  "name": "HelldiversStratagemForSeeker",
+  "version_number": "0.1.0",
+  "website_url": "https://github.com/jacob5567/HelldiversStratagemForSeeker",
+  "description": "Shows Seeker's Meditate input as a Helldivers 2 style stratagem panel in the top left of the HUD, with Ready and cooldown states, arrows that light up as you enter them, and a timer bar. Client-side.",
+  "dependencies": [
+    "bbepis-BepInExPack-5.4.2122",
+    "RiskofThunder-RoR2BepInExPack-1.50.1"
+  ]
+}

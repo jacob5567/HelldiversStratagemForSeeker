@@ -7,7 +7,8 @@ using UnityEngine;
 namespace HelldiversStratagemForSeeker
 {
     // One per HUD. Shows the stratagem panel while the HUD's target is a Seeker with Meditate (a teammate's while
-    // spectating, as the game's own Meditate overlay does), and hides the game's overlay on this HUD while meditating.
+    // spectating, as the game's own Meditate overlay does), hides the game's overlay on this HUD while meditating, and
+    // keeps the game's ally cards clear of the panel.
     internal sealed class StratagemController : MonoBehaviour
     {
         private const string SpringCanvasPath = "MainContainer/MainUIArea/SpringCanvas";
@@ -38,16 +39,19 @@ namespace HelldiversStratagemForSeeker
         private readonly int[] successDirections = new int[MeditationReader.SequenceLength];
         // The game's overlay instances on this HUD that the mod has turned invisible.
         private readonly List<CanvasGroup> hiddenOverlays = new List<CanvasGroup>();
+        private AllyCardsClearance allyCards;
 
         // Read by the tests and the dump.
         public StratagemPanel Panel => panel;
         public MeditationReader Reader => reader;
         public bool Visible => visible;
         public int HiddenOverlayCount => hiddenOverlays.Count;
+        public AllyCardsClearance AllyCards => allyCards;
 
         private void Awake()
         {
             hud = GetComponent<HUD>();
+            allyCards = new AllyCardsClearance(hud);
         }
 
         // Meditate.meditateOutcome, forwarded by the plugin. It fires with false for each wrong key, and also when the
@@ -83,6 +87,7 @@ namespace HelldiversStratagemForSeeker
 
             if (!visible)
             {
+                allyCards.Update(null);
                 if (panel)
                 {
                     panel.FadeTowards(false, Time.unscaledDeltaTime / FadeDuration);
@@ -98,6 +103,7 @@ namespace HelldiversStratagemForSeeker
             panel.SetHeader(settings.HeaderText.Value);
             panel.Place(CountersCorner() + new Vector2(settings.OffsetX.Value, -settings.OffsetY.Value),
                 Mathf.Clamp(settings.Scale.Value, PluginConfig.MinScale, PluginConfig.MaxScale));
+            allyCards.Update((RectTransform)panel.transform);
 
             if (sample)
             {
@@ -236,13 +242,15 @@ namespace HelldiversStratagemForSeeker
 
         public string Describe()
         {
-            return $"HUD {hud.name}: visible={visible} hiddenOverlays={hiddenOverlays.Count} {reader.Describe()}";
+            return $"HUD {hud.name}: visible={visible} hiddenOverlays={hiddenOverlays.Count} allyCardsPushed={allyCards.Pushed:0.0} {reader.Describe()}";
         }
 
         private void OnDestroy()
         {
-            // The panel is a child of the HUD and goes with it; the game's overlays are given back their alpha.
+            // The panel is a child of the HUD and goes with it; the game's overlays are given back their alpha, and the ally
+            // cards their place.
             UpdateVanillaOverlay(null);
+            allyCards?.Update(null);
         }
     }
 }

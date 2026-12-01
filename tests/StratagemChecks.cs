@@ -27,6 +27,8 @@ namespace HelldiversStratagemForSeeker.Tests
         private const float HalfRechargeTimeout = 30f;
         private const float HalfRecharged = 0.5f;
         private const float FillTolerance = 0.05f;
+        // In the ally cluster's units: the layout rounds, and the clearance leaves pushes under half a unit alone.
+        private const float LayoutTolerance = 1f;
 
         private static readonly float[] ExpectedAngles = { 0f, 180f, 270f, 90f };
 
@@ -153,6 +155,34 @@ namespace HelldiversStratagemForSeeker.Tests
             {
                 throw h.Fail($"the tile filled to {reader.Recharged:0.00}, shown {Panel.TileFill:0.00} {h.Diagnosis()}");
             }
+        }
+
+        // The top of the ally cards' container sits below the panel's bottom, in the ally cluster's space.
+        public static IEnumerator ExpectAllyCardsBelowPanel(this Harness h)
+        {
+            yield return h.ExpectShown();
+            RectTransform container = Controller.AllyCards.Container;
+            if (!container) throw h.Fail($"the game's ally card container {h.Diagnosis()}");
+            Vector3[] corners = new Vector3[4];
+            float PanelBottom()
+            {
+                ((RectTransform)Panel.transform).GetWorldCorners(corners);
+                return container.parent.InverseTransformPoint(corners[0]).y;
+            }
+            float CardsTop()
+            {
+                container.GetWorldCorners(corners);
+                return container.parent.InverseTransformPoint(corners[1]).y;
+            }
+            yield return h.Until(() => CardsTop() <= PanelBottom() + LayoutTolerance,
+                () => $"the ally cards' top ({CardsTop():0.0}) below the panel's bottom ({PanelBottom():0.0}), pushed " +
+                      $"{Controller.AllyCards.Pushed:0.0} {h.Diagnosis()}");
+        }
+
+        public static IEnumerator ExpectAllyCardsBack(this Harness h)
+        {
+            yield return h.Until(() => Controller.AllyCards.Pushed == 0f,
+                () => $"the ally cards back in place, still pushed {Controller.AllyCards.Pushed:0.0} {h.Diagnosis()}");
         }
 
         public static IEnumerator ExpectCooldown(this Harness h)

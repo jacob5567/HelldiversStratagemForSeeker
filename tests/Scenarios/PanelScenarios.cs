@@ -14,6 +14,7 @@ namespace HelldiversStratagemForSeeker.Tests
             yield return Make("ready_as_seeker", ReadyAsSeeker);
             yield return Make("disabled_hides_panel", DisabledHidesPanel);
             yield return Make("debug_always_show_on_other_survivor", DebugAlwaysShowOnOtherSurvivor);
+            yield return Make("ally_cards_clear_panel", AllyCardsClearPanel);
         }
 
         private static Scenario Make(string name, Func<Harness, IEnumerator> run)
@@ -41,6 +42,18 @@ namespace HelldiversStratagemForSeeker.Tests
             yield return h.BeSeekerWithMeditateReady();
             h.SetConfig(HelldiversStratagemForSeekerPlugin.Settings.Enabled, false);
             yield return h.ExpectHidden();
+        }
+
+        // The game's ally cards start 15% down the screen, behind the panel, unless something (SevenUI's tight margins)
+        // has moved them; either way they must start below it, and go back when the panel hides.
+        private static IEnumerator AllyCardsClearPanel(Harness h)
+        {
+            h.LogMore();
+            yield return h.BeSeekerWithMeditateReady();
+            yield return h.ExpectAllyCardsBelowPanel();
+            yield return h.TurnInto(GameNames.Commando);
+            yield return h.ExpectHidden();
+            yield return h.ExpectAllyCardsBack();
         }
 
         private static IEnumerator DebugAlwaysShowOnOtherSurvivor(Harness h)

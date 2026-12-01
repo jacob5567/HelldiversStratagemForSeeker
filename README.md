@@ -8,6 +8,7 @@ While you play Seeker with Meditate as your Special:
 - **Ready and cooldown:** outside meditation the row reads "Ready", or counts down the cooldown ("Cooldown T-00:12"). While Meditate recharges the icon is greyed out and its colour fills back in from the top, and the name is dimmed.
 - **Arrow input:** while you meditate, the row shows the five arrows to press. Each one you enter turns yellow. A wrong key flashes the next arrow red; as in the base game, it doesn't reset the sequence but takes a second off the timer. A bar along the bottom of the row drains over Meditate's 5-second limit.
 - **Success:** all five arrows turn yellow and the row flashes, then the cooldown starts.
+- **Ally cards moved clear:** the game's ally cards start just under the money counter, where the panel goes, so while the panel shows they start below it instead. With [SevenUI](https://thunderstore.io/package/sevenstack/SevenUI/)'s flat panels and tight margins, which already move them lower, they're left where SevenUI puts them.
 - **The game's own arrows hidden:** while meditating, the arrows and timer the game draws around the crosshair are made invisible, since the panel replaces them. A setting brings them back.
 
 While you spectate a Seeker teammate, the panel shows their Meditate, as the game's own overlay does.
